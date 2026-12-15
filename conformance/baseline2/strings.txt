@@ -1,0 +1,1 @@
+AB/ABCD/ 4 /ABC/D/BC/CD/ABCD//A/ 67 /-1 / 1 / 0 /-1 /-1 / 0 / 0 /00FF/FFFF/ 3 / 0 /XXX/ 255 /AXYD/AB/CD/AXYD/XXX/A/ 255 /

@@ -1,0 +1,60 @@
+{
+ "home": "vic20-8k",
+ "about": "the VIC-20 with 8K added (BASIC at $1201, the screen at $1000)",
+ "chips": [
+  {"name": "vic", "index": 0, "base": 36864, "size": 16, "about": "the VIC-20's VIC (6560/6561): video, sound, light pen and paddles", "library": null, "registers": [
+   {"address": 36864, "offset": 0, "name": "HORIZONTAL", "class": "declared", "about": "interlace and the screen's horizontal origin: the home's screen only"},
+   {"address": 36865, "offset": 1, "name": "VERTICAL", "class": "declared", "about": "the screen's vertical origin: the home's screen only"},
+   {"address": 36866, "offset": 2, "name": "COLUMNS", "class": "declared", "about": "the columns, and bit 7 the screen's address bit 9: the home's screen only", "fixed": {"mask": 128, "value": 0}},
+   {"address": 36867, "offset": 3, "name": "ROWS", "class": "declared", "about": "the rows and 8x16 characters; bit 7 the raster's bit 0, from its counter"},
+   {"address": 36868, "offset": 4, "name": "RASTER", "class": "declared", "about": "the raster line's bits 8-1: a counter each read steps (0-260, NTSC's 261 lines), so a loop waiting for a line ends"},
+   {"address": 36869, "offset": 5, "name": "MEMORY", "class": "declared", "about": "the screen and character memory: the character base 0 (upper case) and 2 (lower case) are the text case; any other goes to the glyph shadow (decision 1)", "fixed": {"mask": 240, "value": 192}},
+   {"address": 36870, "offset": 6, "name": "PEN-X", "class": "shadowed", "about": "the light pen's horizontal position"},
+   {"address": 36871, "offset": 7, "name": "PEN-Y", "class": "shadowed", "about": "the light pen's vertical position"},
+   {"address": 36872, "offset": 8, "name": "POT-X", "class": "mapped", "about": "paddle X: CP_GETPOT"},
+   {"address": 36873, "offset": 9, "name": "POT-Y", "class": "mapped", "about": "paddle Y: CP_GETPOT"},
+   {"address": 36874, "offset": 10, "name": "BASS", "class": "mapped", "about": "voice 1, the bass: bit 7 on, bits 0-6 its pitch (a held tone)"},
+   {"address": 36875, "offset": 11, "name": "ALTO", "class": "mapped", "about": "voice 2, the alto: bit 7 on, bits 0-6 its pitch (a held tone)"},
+   {"address": 36876, "offset": 12, "name": "SOPRANO", "class": "mapped", "about": "voice 3, the soprano: bit 7 on, bits 0-6 its pitch (a held tone)"},
+   {"address": 36877, "offset": 13, "name": "NOISE", "class": "mapped", "about": "the noise voice: bit 7 on, bits 0-6 its pitch"},
+   {"address": 36878, "offset": 14, "name": "VOLUME", "class": "mapped", "about": "bits 0-3 the volume; bits 4-7 the auxiliary color, shadowed (a multicolor character mode)"},
+   {"address": 36879, "offset": 15, "name": "COLORS", "class": "mapped", "about": "bits 4-7 the background, bits 0-2 the border: colors through the vic palette; bit 3 (reverse mode) shadowed"}
+  ]},
+  {"name": "via1", "index": 1, "base": 37136, "size": 16, "about": "the VIC-20's VIA 1 (6522 at $9110): the joystick's up, down, left and fire, the serial bus, the NMI", "library": "libraries/via.bas", "registers": [
+   {"address": 37136, "offset": 0, "name": "ORB", "class": "shadowed", "about": "port B: the user port"},
+   {"address": 37137, "offset": 1, "name": "ORA", "class": "mapped", "about": "port A: bits 2-5 the joystick's up, down, left and fire (CP_GETLINES); the serial bus and cassette bits shadowed"},
+   {"address": 37138, "offset": 2, "name": "DDRB", "class": "shadowed", "about": "port B data direction"},
+   {"address": 37139, "offset": 3, "name": "DDRA", "class": "shadowed", "about": "port A data direction"},
+   {"address": 37140, "offset": 4, "name": "T1C-L", "class": "declared", "about": "timer 1 counter, low: reads count down from the clock"},
+   {"address": 37141, "offset": 5, "name": "T1C-H", "class": "declared", "about": "timer 1 counter, high: reads count down from the clock"},
+   {"address": 37142, "offset": 6, "name": "T1L-L", "class": "shadowed", "about": "timer 1 latch, low (RS-232's)"},
+   {"address": 37143, "offset": 7, "name": "T1L-H", "class": "shadowed", "about": "timer 1 latch, high (RS-232's)"},
+   {"address": 37144, "offset": 8, "name": "T2C-L", "class": "declared", "about": "timer 2 counter, low: reads count down from the clock"},
+   {"address": 37145, "offset": 9, "name": "T2C-H", "class": "declared", "about": "timer 2 counter, high: reads count down from the clock"},
+   {"address": 37146, "offset": 10, "name": "SR", "class": "shadowed", "about": "shift register"},
+   {"address": 37147, "offset": 11, "name": "ACR", "class": "shadowed", "about": "auxiliary control: the timers' modes"},
+   {"address": 37148, "offset": 12, "name": "PCR", "class": "shadowed", "about": "peripheral control: CA2 and CB2"},
+   {"address": 37149, "offset": 13, "name": "IFR", "class": "shadowed", "about": "interrupt flags"},
+   {"address": 37150, "offset": 14, "name": "IER", "class": "shadowed", "about": "interrupt enable"},
+   {"address": 37151, "offset": 15, "name": "ORA*", "class": "mapped", "about": "port A: bits 2-5 the joystick's up, down, left and fire (CP_GETLINES); the serial bus and cassette bits shadowed (without the handshake)"}
+  ]},
+  {"name": "via2", "index": 2, "base": 37152, "size": 16, "about": "the VIC-20's VIA 2 (6522 at $9120): the keyboard matrix, the joystick's right, the IRQ timer", "library": "libraries/via.bas", "registers": [
+   {"address": 37152, "offset": 0, "name": "ORB", "class": "mapped", "about": "port B: bit 7 the joystick's right while its direction is input (CP_GETLINES); the keyboard's columns shadowed"},
+   {"address": 37153, "offset": 1, "name": "ORA", "class": "unmapped", "about": "port A: the keyboard matrix's rows (a program scanning the keys)"},
+   {"address": 37154, "offset": 2, "name": "DDRB", "class": "shadowed", "about": "port B data direction"},
+   {"address": 37155, "offset": 3, "name": "DDRA", "class": "shadowed", "about": "port A data direction"},
+   {"address": 37156, "offset": 4, "name": "T1C-L", "class": "declared", "about": "timer 1 counter, low: reads count down from the clock"},
+   {"address": 37157, "offset": 5, "name": "T1C-H", "class": "declared", "about": "timer 1 counter, high: reads count down from the clock"},
+   {"address": 37158, "offset": 6, "name": "T1L-L", "class": "declared", "about": "timer 1 latch, low: the 60 Hz interrupt's rate, which the clock keeps"},
+   {"address": 37159, "offset": 7, "name": "T1L-H", "class": "declared", "about": "timer 1 latch, high: the 60 Hz interrupt's rate, which the clock keeps"},
+   {"address": 37160, "offset": 8, "name": "T2C-L", "class": "declared", "about": "timer 2 counter, low: reads count down from the clock"},
+   {"address": 37161, "offset": 9, "name": "T2C-H", "class": "declared", "about": "timer 2 counter, high: reads count down from the clock"},
+   {"address": 37162, "offset": 10, "name": "SR", "class": "shadowed", "about": "shift register"},
+   {"address": 37163, "offset": 11, "name": "ACR", "class": "shadowed", "about": "auxiliary control: the timers' modes"},
+   {"address": 37164, "offset": 12, "name": "PCR", "class": "shadowed", "about": "peripheral control: CA2 and CB2"},
+   {"address": 37165, "offset": 13, "name": "IFR", "class": "shadowed", "about": "interrupt flags"},
+   {"address": 37166, "offset": 14, "name": "IER", "class": "shadowed", "about": "interrupt enable"},
+   {"address": 37167, "offset": 15, "name": "ORA*", "class": "unmapped", "about": "port A: the keyboard matrix's rows (a program scanning the keys) (without the handshake)"}
+  ]}
+ ]
+}

@@ -1,0 +1,2386 @@
+{
+ "arithmetic": {
+  "about": "ADD, SUB, MUL, DIV and MOD: 16-bit two's complement, silent wrap; DIV truncates toward zero, MOD takes the dividend's sign, a zero divisor gives 0",
+  "covers": [
+   "ADD",
+   "DIV",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "MOD",
+   "MUL",
+   "PRINTI",
+   "SUB",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "arrays": {
+  "about": "ARRAY_ADDR in one and two dimensions (row-major, each index checked) and ARRAY_BOUND; MEM_CLEAR, MEM_COPY and MEM_SWAP",
+  "covers": [
+   "ADD",
+   "ARRAY_ADDR",
+   "ARRAY_BOUND",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "MEM_CLEAR",
+   "MEM_COPY",
+   "MEM_SWAP",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "asc_empty": {
+  "about": "ASC of the empty string",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "RAV",
+   "STR_ASC",
+   "STR_INIT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "branches": {
+  "about": "BR and BNZ, absolute and relative (both ends of rel8's reach), IBR, GOSUB and GRET (absolute and relative), CALL and RET",
+  "covers": [
+   "BNZ",
+   "BNZ rel",
+   "BR",
+   "BR rel",
+   "CALL",
+   "GOSUB",
+   "GOSUB rel",
+   "GRET",
+   "HALT",
+   "IBR",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "RET",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "cell_cursor": {
+  "about": "The Atari's cursor is an overlay, never a cell's state: AB printed after a clear, the cell under the cursor (4, 0) written (code 40) and read with the cursor shown, hidden (752) and moved on by a cursor right: 40 each time, the cell the cursor moved to a space (0)",
+  "covers": [
+   "BPOKE",
+   "GFX_GETCELL",
+   "GFX_SETCELL",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "atari"
+  ]
+ },
+ "cell_editor": {
+  "about": "What printing leaves in a screen's cells, the editor engine's (one row a line): with the ink 9 and the clear value 1, red setting the ink 2 and green 5, after a clear, blue A B, red C, green D in purple (an ink kept): each cell its code, the color and the ink; INST at the B (the rest right, a space in the color and the ink); its insert mode ended by RETURN (the next control would print), DEL there (the rest left, the row's end a space in the color and the ink); DEL on the top row's first column (nothing); INST where the row's last cell is not a space, or on the last column (nothing: the KERNALs' rule for a line at its longest); DEL at a row's start (the cell above at the right edge blanked, the cursor there: an E printed lands in it); a scroll (codes, colors and values move up, the opened row the clear value). Everything is read before anything is printed. A cell's color is what the machine's color code leaves (the Plus/4's its KERNAL's attribute: step 4's Part 1)",
+  "covers": [
+   "GFX_EDITPOLICY",
+   "GFX_GETCELL",
+   "GFX_SETCELL",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "cell_policy": {
+  "about": "GFX_EDITPOLICY: the ink (9), then the clear value (7), which starts every cell's auxiliary value again -- the ink where a character shows (a code written there), the clear value on a space -- and is what a cell off the screen reads; a logical line of one row is the only one so far, two rows UNIMPLEMENTED COMMAND",
+  "covers": [
+   "GFX_EDITPOLICY",
+   "GFX_GETCELL",
+   "GFX_SETCELL",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "cell_value_range": {
+  "about": "GFX_SETCELL: a code past 0-255 other than -1 (here 256, with the color kept) is ILLEGAL QUANTITY",
+  "covers": [
+   "GFX_SETCELL",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "cell_what_range": {
+  "about": "GFX_GETCELL: a what other than 0 (the code), 1 (the color), 2 (the auxiliary value) or 3 (the ink's) is ILLEGAL QUANTITY",
+  "covers": [
+   "GFX_GETCELL",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "cells": {
+  "about": "A screen's cells (GFX_SETCELL, GFX_GETCELL): a code, a color and an auxiliary value written and read back; -1 keeping each half (a code written alone keeps the color and the auxiliary value); the last cell every machine has (39, 23); a cell off the screen dropped (column 40 doesn't reach the next row) and read as a space (32) on the screen's background. Everything is read before anything is printed (printing scrolls), then printed, the last read first",
+  "covers": [
+   "GFX_GETCELL",
+   "GFX_SETCELL",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "chip_marks": {
+  "about": "Chip marks (l1_file_spec.md 4.1; the book 1.6): off its chip's home (an object with none is at no home) a CALL marked CHIP_WRITE, with BPOKE's stack effect, and one marked CHIP_READ, with BPEEK's, run as calls -- here into routines that keep the value written (42) and read it back plus the register's number (3); a value under them (7) is still there after",
+  "covers": [
+   "ADD",
+   "CALL",
+   "HALT",
+   "LAD",
+   "LAD frame",
+   "LEAVE",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "SUB",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ],
+  "portable": true
+ },
+ "chr_range": {
+  "about": "CHR$(256)",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "STR_CHR",
+   "STR_INIT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "clock": {
+  "about": "TI$ set and read back (TI_STR_SET, TI_STR: the first four digits, within a jiffy), TI not negative (TI_GET), TIME_WAIT returning",
+  "covers": [
+   "FLOAT_SGN",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STR_INIT",
+   "STR_PRINT",
+   "STR_SUB",
+   "TIME_WAIT",
+   "TI_GET",
+   "TI_STR",
+   "TI_STR_SET",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "code_calls": {
+  "about": "CODE_TO_NATIVE and CODE_FROM_NATIVE on an object with no declared source: a character code in, the same code out",
+  "covers": [
+   "CODE_FROM_NATIVE",
+   "CODE_TO_NATIVE",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "comparisons": {
+  "about": "SETE, SETLT and SETGT (signed), NOT (logical), SWAP, and the bitwise BAND, BOR and BXOR",
+  "covers": [
+   "BAND",
+   "BOR",
+   "BXOR",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "NOT",
+   "PRINTI",
+   "SETE",
+   "SETGT",
+   "SETLT",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "console_input_channel": {
+  "about": "CHKIN: logical file 2 on the keyboard (device 0) as the input channel, then CLRCHN and CLOSE",
+  "covers": [
+   "CHKIN",
+   "CLOSE",
+   "CLRCHN",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "OPEN",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "console_io": {
+  "about": "OPEN logical file 1 on the screen (device 3), CHKOUT to it, WRITE and PRINTI through it, CLRCHN, CLOSE; READST pushes the status byte (0-255: the last I/O's, which screen output leaves alone)",
+  "covers": [
+   "BAND",
+   "CHKOUT",
+   "CLOSE",
+   "CLRCHN",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "OPEN",
+   "PRINTI",
+   "READST",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "core": {
+  "about": "LIC in its three lengths, PRINTI and WRITE, then HALT: the instructions every other fixture prints with",
+  "covers": [
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "cursor_column": {
+  "about": "GET_COLUMN (POS) after printing \"ABC\" from where a line starts: 3 on every machine -- the Atari counting from its left margin, as its PLOT does; PRINT_COMMA to the next 10-column zone",
+  "covers": [
+   "GET_COLUMN",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_COMMA",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "dup": {
+  "about": "DUP: a copy of the top cell, the stack one deeper",
+  "covers": [
+   "ADD",
+   "DUP",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "error_after_output": {
+  "about": "an error after output: reported on a line of its own",
+  "covers": [
+   "ERR_RAISE",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "file_by_handle": {
+  "about": "a disk file by handle (book 8.4): FILE_OPEN write, LINE_OUT, CLOSE; append; read back with LINE_IN and FILE_EOF (0, then -1 at the last line); write again replaces it; reading a missing file is FILE NOT FOUND",
+  "covers": [
+   "CLOSE",
+   "FILE_EOF",
+   "FILE_OPEN",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "LINE_IN",
+   "LINE_OUT",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "STR_INIT",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari"
+  ],
+  "portable": true
+ },
+ "float_accumulator": {
+  "about": "FITOF and FINT (truncated toward zero), FLD/FST and every slot operation on slots 0-255 and 256-511, FLDP and FSTP; values exact in every float format",
+  "covers": [
+   "FADD slot",
+   "FADD slot+256",
+   "FCMP slot",
+   "FDIV slot",
+   "FDIVR slot",
+   "FINT",
+   "FITOF",
+   "FLD slot",
+   "FLD slot+256",
+   "FLDP",
+   "FMUL slot",
+   "FMUL slot+256",
+   "FST slot",
+   "FSTP",
+   "FSUB slot",
+   "FSUB slot+256",
+   "FSUBR slot",
+   "HALT",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "float_div_zero": {
+  "about": "FLOAT_DIV by zero",
+  "covers": [
+   "FLOAT_DIV",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "float_divide_by_zero": {
+  "about": "FDIV by zero raises DIVISION BY ZERO",
+  "covers": [
+   "FDIV slot",
+   "FITOF",
+   "FST slot",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "float_high_slots": {
+  "about": "every slot operation on slots 256-511 ($D1-$D9)",
+  "covers": [
+   "FADD slot+256",
+   "FCMP slot+256",
+   "FDIV slot+256",
+   "FDIVR slot+256",
+   "FINT",
+   "FITOF",
+   "FLD slot+256",
+   "FMUL slot+256",
+   "FST slot+256",
+   "FSUB slot+256",
+   "FSUBR slot+256",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "float_loop": {
+  "about": "FNEXT: a float FOR loop (1 to 3 by .5), FLOAT_NEXT's rule in one instruction",
+  "covers": [
+   "FLOAT_ADD",
+   "FLOAT_DIV",
+   "FLOAT_TO_INT",
+   "FNEXT",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "float_natives": {
+  "about": "the float natives by address: conversions both ways (FLOAT_TO_INT rounds down, FLOAT_TO_INT_SAFE truncates), the four operations, COPY, COMPARE, INT, ABS, SGN, POW, FLOAT_TO_UINT16, and the functions at points exact in every float format",
+  "covers": [
+   "ATN",
+   "FLOAT_ABS",
+   "FLOAT_ADD",
+   "FLOAT_COMPARE",
+   "FLOAT_COPY",
+   "FLOAT_DIV",
+   "FLOAT_INT",
+   "FLOAT_MUL",
+   "FLOAT_POW",
+   "FLOAT_SGN",
+   "FLOAT_SUB",
+   "FLOAT_TO_INT",
+   "FLOAT_TO_INT_SAFE",
+   "FLOAT_TO_UINT16",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LOG",
+   "PRINTI",
+   "SIN",
+   "SQR",
+   "TAN",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "float_next_native": {
+  "about": "FLOAT_NEXT called as a native: *var += *step, 1 while not past the limit, 0 once past it",
+  "covers": [
+   "FLOAT_NEXT",
+   "FLOAT_TO_INT",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "font_range": {
+  "about": "GFX_FONTSELECT: a font other than 0, 1 or 2 (here 3) is ILLEGAL QUANTITY",
+  "covers": [
+   "GFX_FONTSELECT",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ],
+  "portable": true
+ },
+ "frame_strings": {
+  "about": "ENTER with string slots: zeroed (each call's strings start empty), kept as roots by a collection inside the procedure (FRE), and gone after LEAVE",
+  "covers": [
+   "CALL",
+   "ENTER",
+   "FRE",
+   "HALT",
+   "LAD",
+   "LAD frame",
+   "LEAVE",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "STR_FILL",
+   "STR_FROM_C",
+   "STR_INIT",
+   "STR_LEN",
+   "STR_PRINT",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "frames": {
+  "about": "CALL into a procedure with ENTER (locals zeroed) and LEAVE (its parameter dropped), LAD frame for its locals and parameter, and recursion: each call's locals its own",
+  "covers": [
+   "BNZ",
+   "CALL",
+   "ENTER",
+   "HALT",
+   "LAD",
+   "LAD frame",
+   "LEAVE",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "SETGT",
+   "STO",
+   "SUB",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "functions_rounded": {
+  "about": "COS and EXP at 0, where a float format may land a hair under 1: INT(10 * x + .5) is 10 either way",
+  "covers": [
+   "COS",
+   "EXP",
+   "FLOAT_ADD",
+   "FLOAT_DIV",
+   "FLOAT_MUL",
+   "FLOAT_TO_INT",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "glyph_range": {
+  "about": "GFX_GLYPHROW: a row past 0-7 (here 8, the value good) is ILLEGAL QUANTITY, nothing written",
+  "covers": [
+   "GFX_GLYPHROW",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ],
+  "portable": true
+ },
+ "glyphs": {
+  "about": "A program's font (GFX_FONTSELECT, GFX_GLYPHROW, GFX_GETGLYPHROW; the book 8.7, a cell's glyph): font 2 starting as a copy of font 0 (a row of each subtracted: 0, for code 33 and code 200); fonts 0 and 1 reversed at 128 (a row and the same row of the code 128 on added: 255); the ship's eight rows written to code 33, font 2 shown, a case switch printed, then font 1 and font 0 shown again, three of the rows read back, kept, and code 34 still font 0's (their difference 0). No ROM value is printed: every machine reads its own",
+  "covers": [
+   "ADD",
+   "GFX_FONTSELECT",
+   "GFX_GETGLYPHROW",
+   "GFX_GLYPHROW",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "SUB",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ],
+  "portable": true
+ },
+ "input_devices": {
+  "about": "Keyboard input stays apart from device input (the plan's safeguard): in a program with the core's line input, a disk file read by LINE_IN before and after a keyboard INPUT reads its lines as the KERNAL gives them",
+  "covers": [
+   "CLOSE",
+   "FILE_EOF",
+   "FILE_OPEN",
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE_IN",
+   "LINE_OUT",
+   "PRINTI",
+   "PRINT_STR",
+   "RAV",
+   "STO",
+   "STR_INIT",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64"
+  ],
+  "typed": [
+   "KEY"
+  ]
+ },
+ "input_field": {
+  "about": "INPUT in an input field, a new application's (no home: the portable default, the design record and its amendment), each line typed with edit keys: over-typing; INST; DEL at the field's start, UP, HOME, CLR, DOWN and LEFT past its start doing nothing; a color key; a line past a row's 40 columns read whole (the screen decides where it wraps, not what it holds); quote mode, a DOWN typed after a quote read back as 17",
+  "covers": [
+   "ADD",
+   "BPEEK",
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_STR",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64"
+  ],
+  "typed": [
+   "HELLO\u009d\u009dXY",
+   "HLLO\u009d\u009d\u009d\u0094E",
+   "\u0014\u0014AB",
+   "XY\u0091\u0013\u0093\u0011",
+   "AB\u009d\u009d\u009dC",
+   "AB\u001cCD",
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ",
+   "\"A\u0011B"
+  ]
+ },
+ "input_field_lines": {
+  "about": "The input field's line is its own, not the screen's (the amendment to step 4 item 4; QB 4.5 measured, the design record): J typed over printed HELLO reads J; RETURN alone on printed WORLD reads nothing; trailing spaces typed are kept; DEL and INST on a field of two rows; INPUT_STR's capacity in an input field, 255 of 257 typed; LINE_IN's, 105 characters wrapping onto three rows read whole",
+  "covers": [
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE_IN",
+   "PRINT_STR",
+   "RAV",
+   "STR_INIT",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64"
+  ],
+  "typed": [
+   "J",
+   "",
+   "AB   ",
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u0014\u0094X",
+   "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+   "A123456789B123456789C123456789D123456789E123456789F123456789G123456789H123456789I123456789J123456789K1234"
+  ]
+ },
+ "input_field_screen": {
+  "about": "What the input field leaves on the screen, on the KERNAL's printer (the amendment to step 4 item 4): from the bottom row, 60 characters wrap and scroll the screen under them, then 30 back and a DEL across the rows prints the rest again where it now is; at the top, 80 characters over two rows, then a DEL and an INST mid-field; J typed over a printed HELLO leaves JELLO (the line read is J); after a 45-character prompt, a field on its linked line's second row, ABC, two back, a DEL and an X, leaves XC after it. Compared as the final screen",
+  "covers": [
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64"
+  ],
+  "screen": [
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAX",
+   "AAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "",
+   "JELLO",
+   "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+   "PPPPPXC",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "A123456789B123456789C12345678D123456789E",
+   "123456789F123456789"
+  ],
+  "typed": [
+   "A123456789B123456789C123456789D123456789E123456789F123456789\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u0014",
+   "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u0014\u0094X",
+   "J",
+   "ABC\u009d\u009d\u0014X"
+  ]
+ },
+ "input_field_window": {
+  "about": "The input field inside a text window, over the core's printer (the amendment to step 4 item 4): 25 characters wrap at the window's right edge to its left; 30, then 15 back and a DEL across its rows, print the rest again inside it; 25 typed on its bottom row scroll the window, not the screen, and the RETURN scrolls it again; the rows outside it unchanged. Compared as the final screen",
+  "covers": [
+   "GFX_WINDOW",
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64"
+  ],
+  "screen": [
+   "",
+   "",
+   "",
+   "",
+   "ABOVE",
+   "          A123456789B12356789C",
+   "          123456789",
+   "          BBBBBBBBBBBBBBBBBBBB",
+   "          BBBBB",
+   "",
+   "BELOW"
+  ],
+  "typed": [
+   "AAAAAAAAAAAAAAAAAAAAAAAAA",
+   "A123456789B123456789C123456789\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u009d\u0014",
+   "BBBBBBBBBBBBBBBBBBBBBBBBB"
+  ]
+ },
+ "input_fields": {
+  "about": "INPUT's field readers on a typed line (no typing needed): INPUT_FLOAT_FIELD reads a number and steps past the comma; INPUT_TEXT_FIELD (rules 15) reads a quoted field (its comma kept) and an unquoted one",
+  "covers": [
+   "FLOAT_TO_INT",
+   "HALT",
+   "INPUT_FLOAT_FIELD",
+   "INPUT_TEXT_FIELD",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_STR",
+   "RAV",
+   "STO",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "input_home": {
+  "about": "INPUT in a VIC-20 listing (its home's editor: the line read back from the screen, as the VIC-20 measured, the design record): DEL twice after a ? prompt goes back over it, so AB typed there reads as nothing; UP onto a row of text reads that row; trailing spaces dropped",
+  "covers": [
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINT_STR",
+   "WRITE"
+  ],
+  "editor": true,
+  "machines": [
+   "c64"
+  ],
+  "typed": [
+   "\u0014\u0014AB",
+   "XY\u0091",
+   "AB   "
+  ]
+ },
+ "input_text_field": {
+  "about": "INPUT_TEXT_FIELD by its rules on one typed line: 15 (a comma or colon ends a field, quotes, leading spaces skipped), 13 (a colon is text), 0 (the rest of the line as typed); the cursor each leaves, by the next field read; and PACE_PASS, which only waits",
+  "covers": [
+   "HALT",
+   "INPUT_TEXT_FIELD",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PACE_PASS",
+   "PRINT_STR",
+   "RAV",
+   "STO",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "input_text_field_in_place": {
+  "about": "INPUT_TEXT_FIELD read in place (QuickBASIC's INPUT: the design record), dest the byte behind the cursor, by rules 125 (a comma ends a field, the cursor left on it; quotes; spaces around a field dropped; text after a closing quote a 0 cursor): each field checked byte by byte where it was written, its 0 too, then the cursor, then every unread byte of the line, unchanged; quoted fields holding commas or trailing spaces, empty fields, an unclosed quote, malformed quotes, a number read after a field in place (INPUT_FLOAT_FIELD); and rules 15 with dest the cursor itself, its 0 on the comma it stepped past",
+  "covers": [
+   "ADD",
+   "BPEEK",
+   "FLOAT_TO_INT",
+   "HALT",
+   "INPUT_FLOAT_FIELD",
+   "INPUT_TEXT_FIELD",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "SUB",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "keyboard_input": {
+  "about": "the keyboard (book 8.3): INPUT_STR reads a typed line, echoed then RETURN; STR_GET takes the key waiting, then \"\" with none; GETIN 0 with none",
+  "covers": [
+   "GETIN",
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_STR",
+   "RAV",
+   "STR_GET",
+   "STR_INIT",
+   "STR_LEN",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "keys": "K",
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ],
+  "portable": true,
+  "typed": [
+   "HELLO"
+  ]
+ },
+ "keyboard_queue": {
+  "about": "the keyboard queue (KEYQ_GET, KEYQ_SET, KEYQ_TAKE; the design record): three keys placed, read without taking them, then GET takes A, B, C and then nothing (q1); twelve placed, ten held; a take with a refill appends it, a full queue appending nothing; \"\" empties it (q7); an empty queue takes -1 and its refill isn't appended; a key 0 taken as 0, GET reading it as \"\"; GET returns each byte placed (q6: 1, 65, 131, 255)",
+  "covers": [
+   "HALT",
+   "KEYQ_GET",
+   "KEYQ_SET",
+   "KEYQ_TAKE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STR_ASC",
+   "STR_GET",
+   "STR_INIT",
+   "STR_LEN",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ],
+  "portable": true
+ },
+ "keyboard_queue_empty_take": {
+  "about": "KEYQ_TAKE on an empty queue: -1 and the queue left as it is, its refill not appended -- a key (Z), a key 0, and none (\"\"), each read back (KEYQ_GET) as nothing waiting; then one key placed is taken as it is",
+  "covers": [
+   "HALT",
+   "KEYQ_GET",
+   "KEYQ_SET",
+   "KEYQ_TAKE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STR_INIT",
+   "STR_LEN",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ],
+  "portable": true
+ },
+ "keyboard_queue_input": {
+  "about": "INPUT takes the keys waiting up to a RETURN, echoed, and leaves the rest waiting (the design record, q3: 12, RETURN and 9 placed; INPUT reads 12, 9 still waiting), as console text: the bench, the reference and C++, whose own queues echo through their output",
+  "covers": [
+   "HALT",
+   "INPUT_STR",
+   "KEYQ_GET",
+   "KEYQ_SET",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_STR",
+   "RAV",
+   "STR_INIT",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "machines": [
+   "bench"
+  ],
+  "portable": true
+ },
+ "keyboard_queue_input_screen": {
+  "about": "the same on the screen: the C64's and the Plus/4's KERNAL screen editors echo the keys waiting onto the screen, not through CHROUT, so their console text holds no echo; compared as the final screen",
+  "covers": [
+   "HALT",
+   "INPUT_STR",
+   "KEYQ_GET",
+   "KEYQ_SET",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_STR",
+   "RAV",
+   "STR_INIT",
+   "STR_PRINT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "portable": true,
+  "screen": [
+   " 4 /12",
+   "12/9/"
+  ]
+ },
+ "keyboard_queue_range": {
+  "about": "KEYQ_TAKE: a refill longer than one key (here \"AB\") is ILLEGAL QUANTITY, raised before anything is taken: trapped (TRAP_SET), resumed after it (RESUME NEXT), and the queue read back (KEYQ_GET) as it was, XY",
+  "covers": [
+   "ERR_INFO",
+   "HALT",
+   "KEYQ_GET",
+   "KEYQ_SET",
+   "KEYQ_TAKE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "RAV",
+   "RESUME",
+   "STMT",
+   "STR_INIT",
+   "STR_PRINT",
+   "TRAP_SET",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ],
+  "portable": true
+ },
+ "line_big": {
+  "about": "LINE with the largest line BASIC has, 63999",
+  "covers": [
+   "ERR_RAISE",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "line_step": {
+  "about": "LINE, then LINE +k (1 byte): an error reports the line it stepped to",
+  "covers": [
+   "ERR_RAISE",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "LINE +k",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "line_step_long": {
+  "about": "LINE +n (2 bytes) after LINE",
+  "covers": [
+   "ERR_RAISE",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "LINE +n",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "line_stmt": {
+  "about": "STMT keeps the line",
+  "covers": [
+   "ERR_RAISE",
+   "LIC small",
+   "LINE",
+   "STMT"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "line_table": {
+  "about": "LINE_ADDR: a line's code address from the program's table, for IBR (a computed GOTO); a line not in it is UNDEF'D STATEMENT",
+  "covers": [
+   "HALT",
+   "IBR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "LINE_ADDR",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "lines_clear": {
+  "about": "CLR resets every link (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "X"
+  ]
+ },
+ "lines_cursor": {
+  "about": "the cursor: right from the last column into the linked row; left from the first to the row above (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "AAAAAAAAAAAAAAAAAAAAAA",
+   "RAAAAAAA",
+   "                     L"
+  ]
+ },
+ "lines_delete": {
+  "about": "DEL at a continuation row's start takes the row above's last character, the line moving left across the link (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "ABCDEFGHIJKLMNOPQRSTUW",
+   "XY@ABCD"
+  ]
+ },
+ "lines_exact_more": {
+  "about": "exactly 22, then more: it goes on in the linked row (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "AAAAAAAAAAAAAAAAAAAAAA",
+   "B"
+  ]
+ },
+ "lines_exact_return": {
+  "about": "exactly 22, then RETURN: the wrap links a blank row, RETURN goes past it (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "AAAAAAAAAAAAAAAAAAAAAA",
+   "",
+   "B"
+  ]
+ },
+ "lines_input": {
+  "about": "INPUT over two rows reads the whole logical line: its length, 30, as xvic printed it (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "ADD",
+   "BNZ",
+   "BPEEK",
+   "BR",
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "? ABCDEFGHIJKLMNOPQRST",
+   "UVWXYZ1234",
+   " 30"
+  ],
+  "typed": [
+   "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234"
+  ]
+ },
+ "lines_input_read": {
+  "about": "INPUT over two rows: the line read is the 30 keys typed, printed again (an added check, derived from the keys typed; xvic recorded only its length, lines_input) (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "INPUT_STR",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINT_STR",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "? ABCDEFGHIJKLMNOPQRST",
+   "UVWXYZ1234",
+   "ABCDEFGHIJKLMNOPQRSTUV",
+   "WXYZ1234"
+  ],
+  "typed": [
+   "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234"
+  ]
+ },
+ "lines_insert": {
+  "about": "INST in a linked row moves the whole logical line right, across the link (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "AAAAA AAAAAAAAAAAAAAAA",
+   "ASECOND"
+  ]
+ },
+ "lines_longest": {
+  "about": "100 characters: four rows linked (88, the longest), the rest a new line (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "BCDEFGHIJKLMNOPQRSTUVW",
+   "XYZABCDEFGHIJKLMNOPQRS",
+   "TUVWXYZABCDEFGHIJKLMNO",
+   "PQRSTUVWXYZABCDEFGHIJK",
+   "LMNOPQRSTUVW"
+  ]
+ },
+ "lines_overprint": {
+  "about": "printed over, the cursor placed: RETURN still goes past the whole line (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "CDAAAAAAAAAAAAAAAAAAAA",
+   "XYAAAAAA"
+  ]
+ },
+ "lines_scroll": {
+  "about": "a scroll with a wrapped line at the top: the whole logical line scrolls out (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "L 1",
+   "L 2",
+   "L 3",
+   "L 4",
+   "L 5",
+   "L 6",
+   "L 7",
+   "L 8",
+   "L 9",
+   "L 10",
+   "L 11",
+   "L 12",
+   "L 13",
+   "L 14",
+   "L 15",
+   "L 16",
+   "L 17",
+   "L 18",
+   "L 19",
+   "L 20",
+   "L 21",
+   "LAST"
+  ]
+ },
+ "lines_wrap": {
+  "about": "30 characters wrap, linking the next row; RETURN past the whole line (an l-case of the keyboard plan, xvic recorded)",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "editor": true,
+  "lines": true,
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "screen": [
+   "AAAAAAAAAAAAAAAAAAAAAA",
+   "AAAAAAAA",
+   "B"
+  ]
+ },
+ "log_zero": {
+  "about": "LOG(0)",
+  "covers": [
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "LOG",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "loops": {
+  "about": "NEXT: an integer FOR loop's step and test, up and down",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "NEXT",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "memory": {
+  "about": "LAD (relocated) and LAD data (short), RAV and STO, WPEEK and WPOKE at a computed address, BPEEK and BPOKE; data words are little-endian",
+  "covers": [
+   "ADD",
+   "BPEEK",
+   "BPOKE",
+   "HALT",
+   "LAD",
+   "LAD data",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "WPEEK",
+   "WPOKE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "mid_start_zero": {
+  "about": "MID$ starting at 0",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "STR_FROM_C",
+   "STR_INIT",
+   "STR_SUB",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "more_strings": {
+  "about": "DEC, ERR$, GET with no key waiting, GET_TIMEOUT that times out, a STRING * n field (FIX_SET pads, FIX_GET reads it back), Atari BASIC's string assignment (STR_SETRANGE) and VAL by its rules (VAL_RULES 7)",
+  "covers": [
+   "ERR_STR",
+   "FIX_GET",
+   "FIX_SET",
+   "FLOAT_TO_INT",
+   "GET_TIMEOUT",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "STR_DEC",
+   "STR_FROM_C",
+   "STR_GET",
+   "STR_INIT",
+   "STR_LEN",
+   "STR_PRINT",
+   "STR_SETRANGE",
+   "SWAP",
+   "VAL_RULES",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "no_key": {
+  "about": "GETIN with no key waiting: 0, at once",
+  "covers": [
+   "GETIN",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "num_picture": {
+  "about": "NUM_PICTURE and NUM_PICTURE_E: numerals rounded into pictures (signs, money, separators, stars, a 0 before the point, an exponent), with their characters (the L1 book, 8.9)",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "NUM_PICTURE",
+   "NUM_PICTURE_E",
+   "STR_FROM_C",
+   "STR_INIT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "number_text": {
+  "about": "numbers as text: their value text in the canonical form, Commodore BASIC's, on every machine (plan B step 6, decision 3): INT_TO_STR and FLOAT_TO_STR (STR$: a space for a non-negative number, no 0 before a leading point, no .0 before an E, E notation from 1E9); FLOAT_PRINT_STR, PRINT's text on the screen, the machine's own BASIC's (the book 9.8: an Atari's 0.5, 1000000000); PRINT_STR; and NUM_STYLE restyling the value text, each bit alone and all four (Atari BASIC's: no sign column, a 0 before a leading point, E notation from 1E10, d.0 before an odd exponent: a real Atari's). The number renderer.",
+  "covers": [
+   "FLOAT_DIV",
+   "FLOAT_MUL",
+   "FLOAT_PRINT_STR",
+   "FLOAT_TO_STR",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "INT_TO_STR",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "NUM_STYLE",
+   "PRINT_STR",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "port_calls": {
+  "about": "the control-port natives with nothing plugged in: a centered stick and no buttons on ports 1 and 2, the device set for port 1 read back",
+  "covers": [
+   "CP_GETDEVICE",
+   "CP_SETDEVICE",
+   "HALT",
+   "JOY_AXIS",
+   "JOY_BUTTONS",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "pow_negative_base": {
+  "about": "FLOAT_POW of a negative base to a fractional power",
+  "covers": [
+   "FLOAT_DIV",
+   "FLOAT_POW",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "print_zone": {
+  "about": "PRINT_ZONE: to the next multiple of a width the program gives (11, a VIC-20 home's comma), from where the line starts; at least one",
+  "covers": [
+   "GET_COLUMN",
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "PRINT_ZONE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "read_check": {
+  "about": "READ_CHECK: a DATA pointer at its pool's end is OUT OF DATA",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "READ_CHECK",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "reline": {
+  "about": "RELINE sets the line in mid-line",
+  "covers": [
+   "ERR_RAISE",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "RELINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "rnd_range": {
+  "about": "RND_FLOAT: ten draws of RND(1), each in [0, 1): INT(10 * RND(1)) is 0 to 9",
+  "covers": [
+   "BAND",
+   "FLOAT_MUL",
+   "FLOAT_TO_INT",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "RND_FLOAT",
+   "SETGT",
+   "SETLT",
+   "STO",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "run_time_dim": {
+  "about": "DIM_ALLOC: an array sized at run time, zeroed, its descriptor filled in, addressed through ARRAY_ADDR; DIM'd again is REDIM'D ARRAY",
+  "covers": [
+   "ADD",
+   "ARRAY_ADDR",
+   "DIM_ALLOC",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "screen_controls": {
+  "about": "the screen (book 8.2 and the text code's controls): CLR, text, RETURN, cursor up, right, HOME and down place characters on the grid; compared as the final screen: ZBC X / DEF /   Q",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ],
+  "portable": true,
+  "screen": [
+   "ZBC X",
+   "DEF",
+   "  Q"
+  ]
+ },
+ "screen_marks": {
+  "about": "Screen code marks (l1_file_spec.md 4.1), as each machine's cells hold the glyph: a Commodore reversed space (160), its A (1) and its cross (86, no equal on the Atari) as constants; the Atari's A (33) as a constant; the Commodore ball (81) through SCREEN_TO_NATIVE and back through SCREEN_FROM_NATIVE",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "SCREEN_FROM_NATIVE",
+   "SCREEN_TO_NATIVE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "short_calls": {
+  "about": "CALL slot: natives through the object's short-call table",
+  "covers": [
+   "CALL slot",
+   "FLOAT_TO_INT",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "snd_sid_hz": {
+  "about": "SND_SID_HZ: the SID's frequency number as hertz x 4, read at its NTSC clock; on the C64, the SID's own unit, the link deletes it",
+  "covers": [
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "SND_SID_HZ",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "snd_ted_hz": {
+  "about": "SND_TED_HZ: the TED's tone register as hertz x 4, read at its NTSC clock (65535 at 1023 and past); on the Plus/4, the TED's own unit, the link deletes it",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "SND_TED_HZ",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "sound_calls": {
+  "about": "the sound natives, called with legal arguments: no errors, each its stack effect; a stopped channel is not playing",
+  "covers": [
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "SND_ENVELOPE",
+   "SND_FILTER",
+   "SND_PLAYING",
+   "SND_SEQPENDING",
+   "SND_SEQSPEED",
+   "SND_STOP",
+   "SND_STOPALL",
+   "SND_STOPSEQ",
+   "SND_TIMBRE",
+   "SND_VOLUME",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "sqr_negative": {
+  "about": "SQR(-1)",
+  "covers": [
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "SQR",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "string_too_long": {
+  "about": "STR_CAT past 255 characters",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "STR_CAT",
+   "STR_FILL",
+   "STR_FROM_C",
+   "STR_INIT",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "strings": {
+  "about": "the string natives on the heap: from a buffer, concatenation, LEFT$/RIGHT$/MID$ and their clamping, CHR$ and ASC, LEN, comparison, HEX$, INSTR, STRING$, MID$ assignment, the empty string, and all of it unchanged across a collection (FRE)",
+  "covers": [
+   "FRE",
+   "HALT",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "RAV",
+   "STO",
+   "STR_ASC",
+   "STR_CAT",
+   "STR_CHR",
+   "STR_CMP",
+   "STR_FILL",
+   "STR_FROM_C",
+   "STR_HEX",
+   "STR_INIT",
+   "STR_INSTR",
+   "STR_LEN",
+   "STR_MIDSET",
+   "STR_PRINT",
+   "STR_SUB",
+   "SWAP",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "subscript_negative": {
+  "about": "a negative index",
+  "covers": [
+   "ARRAY_ADDR",
+   "HALT",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "subscript_past_dim": {
+  "about": "an index past the dimension",
+  "covers": [
+   "ARRAY_ADDR",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "syscall": {
+  "about": "SYSCALL: the machine code at an address (here one RTS, $60, in the data -- every machine here is a 6502) runs and returns",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "SYSCALL",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "text_screen_calls": {
+  "about": "the text-screen natives with legal arguments: no errors, each its stack effect",
+  "covers": [
+   "GFX_CHAREND",
+   "GFX_CURSOR",
+   "GFX_SCREEN",
+   "GFX_WINDOWRESET",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4"
+  ]
+ },
+ "ti_word": {
+  "about": "TI_WORD: the clock set by TI$ (12:34:56) read back as integers -- the high word 41 ($29), any other n 0, and the low word $78C0 plus the jiffies since",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "SETLT",
+   "STR_INIT",
+   "SUB",
+   "TI_STR_SET",
+   "TI_WORD",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "to_int_range": {
+  "about": "FLOAT_TO_INT of 40000: ILLEGAL QUANTITY, BASIC V2's rule on every machine",
+  "covers": [
+   "FLOAT_MUL",
+   "FLOAT_TO_INT",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "to_int_safe_range": {
+  "about": "FLOAT_TO_INT_SAFE of 40000: outside -32768..32767 (truncated)",
+  "covers": [
+   "FLOAT_MUL",
+   "FLOAT_TO_INT_SAFE",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "to_int_wraps": {
+  "about": "FLOAT_TO_INT_WRAP of 40000, 1E10, -1E10 and -32768: -25536, 0, -1 and -32768 (the low 16 bits; past 2^31, the sign); FLOAT_TO_INT of -32768: -32768",
+  "covers": [
+   "FLOAT_MUL",
+   "FLOAT_TO_INT",
+   "FLOAT_TO_INT_WRAP",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "to_uint_negative": {
+  "about": "FLOAT_TO_UINT16 of -1",
+  "covers": [
+   "FLOAT_TO_UINT16",
+   "HALT",
+   "INT_TO_FLOAT_SAFE",
+   "LAD",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "trace": {
+  "about": "TRACE: while on, each statement start, LINE or STMT (not RELINE), prints [n] first",
+  "covers": [
+   "HALT",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "RELINE",
+   "STMT",
+   "TRACE",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "trap_resume": {
+  "about": "TRAP_SET catches an error raised in line 20 (ERR_RAISE); the handler reads ER and EL (ERR_INFO) and resumes after the failing statement (RESUME NEXT); TRAP off (0) leaves the next error to the machine",
+  "covers": [
+   "ERR_INFO",
+   "ERR_RAISE",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "RESUME",
+   "STMT",
+   "TRAP_SET",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "val": {
+  "about": "VAL: the number a string starts with, 0 if none (the empty string a null pointer)",
+  "covers": [
+   "FLOAT_TO_INT",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "VAL",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "val_rules": {
+  "about": "VAL_RULES: VAL by its rules -- 1 a space ends the number (else skipped), 2 no number is an error (else 0), 4 the exponent ends after two digits",
+  "covers": [
+   "FLOAT_TO_INT",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "VAL_RULES",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "val_rules_none": {
+  "about": "VAL_RULES with rule 2 of a string that starts with no number",
+  "covers": [
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "VAL_RULES",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "value_marks": {
+  "about": "Value marks (l1_file_spec.md 4.1), as each machine maps them: ERR_RAISE of QuickBASIC's 11 raises DIVISION BY ZERO; ERR (ERR_INFO) compared with QuickBASIC's 11 matches, with an unnamed 200 does not; a VGA color constant (14), and a computed one through COLOR_TO_NATIVE (270: MOD 256 first), print as the machine's nearest",
+  "covers": [
+   "COLOR_TO_NATIVE",
+   "ERR_INFO",
+   "ERR_RAISE",
+   "HALT",
+   "LIC",
+   "LIC medium",
+   "LIC small",
+   "LINE",
+   "PRINTI",
+   "RESUME",
+   "SETE",
+   "STMT",
+   "TRAP_SET",
+   "WRITE"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "atari",
+   "bench"
+  ]
+ },
+ "xlat": {
+  "about": "XLAT: a PC text file's ASCII to the screen's mixed-case PETSCII and back (a-z <-> $41-$5A, A-Z <-> $C1-$DA)",
+  "covers": [
+   "ADD",
+   "BPEEK",
+   "HALT",
+   "LAD",
+   "LIC medium",
+   "LIC small",
+   "PRINTI",
+   "WRITE",
+   "XLAT"
+  ],
+  "machines": [
+   "c64",
+   "plus4",
+   "bench"
+  ]
+ }
+}

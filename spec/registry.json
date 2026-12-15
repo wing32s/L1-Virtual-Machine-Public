@@ -1,0 +1,400 @@
+{
+ "about": "The L1 specifications (LSRs): the registry spec/README.md shows and the toolchain checks. Edit here, then run python the toolchain --write. The process is spec/PROCESS.md.",
+ "lead": "wing32s",
+ "lsrs": [
+  {
+   "lsr": 1,
+   "title": "L1 bytecode",
+   "id": "L1",
+   "status": "Maintenance Release",
+   "version": "2.6",
+   "versions": {
+    "baseline": 2,
+    "container format": 7
+   },
+   "about": "What an L1 object is and does: the machine model, execution, procedures, strings, numbers, natives, source lines and errors, the services a runtime provides; every instruction and native; the object file.",
+   "documents": [
+    {
+     "path": "docs/L1_Book/README.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/01_machine_model.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/02_execution.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/03_procedures.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/04_strings.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/05_numbers.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/06_natives.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/07_lines_and_errors.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/08_services.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/09_conformance.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_Book/10_producing.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/technical_specs/opcode_spec.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/technical_specs/native_reference.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/l1_file_spec.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/L1_baseline.md",
+     "role": "informative"
+    },
+    {
+     "path": "docs/function_call_spec.md",
+     "role": "informative"
+    },
+    {
+     "path": "docs/technical_specs/type_spec.md",
+     "role": "informative"
+    },
+    {
+     "path": "spec/idioms/README.md",
+     "role": "informative"
+    }
+   ],
+   "ri": [
+    "conformance/reference/l1ref.py"
+   ],
+   "tck": [
+    "conformance/ (the runtime fixtures: consumers)",
+    "conformance/producer/l1check.py (the object validator: producers)"
+   ],
+   "changes": [
+    {
+     "version": "1.0",
+     "date": "2026-10-09",
+     "what": "Baseline 1: the book, the contract file and its references, the fixtures (the design record)."
+    },
+    {
+     "version": "1.1",
+     "date": "2026-10-25",
+     "what": "Producers: assertion IDs on the book's rules; chapter 10, Producing L1 (the object's rules, and the other chapters' producer rules gathered); a producer's claim (9.7); the object validator, conformance/producer/l1check.py; the contract names its build features with no record of their own (FEATURES). No consumer that conformed stops conforming (the design record)."
+    },
+    {
+     "version": "1.2",
+     "date": "2026-10-26",
+     "what": "A program's home, and the differences between machines (the book 9.8): a dialect LSR's texts are its home machine's, printed exactly there; on any other machine the same, but for the declared differences, each that machine's convention (moved from the cross-machine promise into the book, with a float's range added to digits). Nothing that conformed stops conforming (the design record)."
+    },
+    {
+     "version": "1.3",
+     "date": "2026-10-28",
+     "what": "Extensions for BASIC 3.5 (LSR 4): four native ordinals, FLOAT_TO_INT35 (BASIC 3.5's integer rule), SND_TED35 (its SOUND), GFX_COLOR35 (its COLOR) and GFX_RCOLOR35 (its RCLR and RLUM, the Plus/4's only); DIRECT MODE ONLY is raised (AUTO, DELETE, RENUMBER in a program). Nothing that conformed stops conforming (the design record)."
+    },
+    {
+     "version": "1.4",
+     "date": "2026-10-28",
+     "what": "Extensions for BASIC 3.5 (LSR 4): six native ordinals, TRACE (TRON's trace at each statement start), USING_START, USING_NUM, USING_STR, USING_END (PRINT USING) and PUDEF. Nothing that conformed stops conforming (the design record)."
+    },
+    {
+     "version": "1.5",
+     "date": "2026-10-28",
+     "what": "Numbers to a picture (the book 8.9, rewritten): NUM_PICTURE and NUM_PICTURE_E print a numeral laid out by a picture, a service with no dialect in it. USING_START, USING_NUM, USING_STR, USING_END and PUDEF are retired, their ordinals reserved: they carried BASIC 3.5's format language, which is its front end's (LSR 4, B35-3-16). Version 1.4 was never released (its branch was unmerged), so no implementation that conformed stops conforming (the design record)."
+    },
+    {
+     "version": "1.6",
+     "date": "2026-10-29",
+     "what": "The natives' audit, step 2 (BASIC 3.5's group): a source chip's own terms (the book 8.7, L1-8.7-1): SND_TED, SND_TED_HZ, GFX_COLOR_TED and GFX_RCOLOR_TED keep the TED's parameters as written, its own machine playing them as they are and every other the nearest, a sound carrying its pitch in hertz x 4 beside them (l1_pitches.py); FLOAT_TO_INT_WRAP, a general 16-bit wrap; the instruction DUP ($9B, formerly reserved for PUTC). FLOAT_TO_INT35, SND_TED35, GFX_COLOR35 and GFX_RCOLOR35 are retired, their ordinals reserved; they were never released, so no implementation that conformed stops conforming (the design record)."
+    },
+    {
+     "version": "1.7",
+     "date": "2026-10-29",
+     "what": "The natives' audit, step 3 (BASIC 7.0's group): the SID's and the VIC-II's own terms (the book 8.7, L1-8.7-1): SND_SID (a sound and its sweep as written, its pitch in hertz x 4 beside them), SND_SID_HZ, SND_FILTER_SID and GFX_COLOR_VIC; a SID's values and durations read at NTSC on every machine. Deprecated, to be removed in 2.0: SND_RAW and SND_SWEEP7 (for SND_SID), SND_FILTER7 (SND_FILTER_SID), SND_TEMPO7 (SND_SEQSPEED, from the front end) and GFX_COLOR7 (GFX_COLOR_VIC); they keep their meaning until then, except that a SID value is read at NTSC on every machine, L1's standard (the Plus/4 had read it at its own TV standard) (the design record)."
+    },
+    {
+     "version": "1.8",
+     "date": "2026-10-30",
+     "what": "For Super Expander 64 (LSR 10; the design record): GFX_GETCOLOR_VIC, a VIC-II color read back (the chip where there is one, else what GFX_COLOR_VIC set); SND_SEQSPEED(0) holds the sequences (it was ignored). GFX_RCOLOR_TED (1.6) is named GFX_GETCOLOR_TED, as the natives that read back are named (SND_GETDRIVER, CP_GETDEVICE); its ordinal is the same, and it was never on main. The sequence format is PSI 1.5: SIDNOTE, and a COUNT track's leading REST counted from when it was played."
+    },
+    {
+     "version": "1.9",
+     "date": "2026-10-30",
+     "what": "A program's home (the design record): the machine model its listing was written for, named in the object (container format 7: a home string after the value marks; an object with none is written as before) from the contract's HOMES -- the C64, the VIC-20 unexpanded or with 8K added, the Plus/4, the C128, the Atari 400/800 or XL/XE, the PC -- each dialect's in DIALECT_HOMES. The book 1.6: a machine-specific object is refused by a link for another machine, unless asked to try; 9.8: the home is the object's, else its dialect's first; 10.2: L1-10.2-8, a version 7 home is one the contract names."
+    },
+    {
+     "version": "1.10",
+     "date": "2026-10-31",
+     "what": "The natives' audit, steps 3 and 4 (the design record): each native says what it does, never which dialect it came from. Four native ordinals: PRINT_ZONE (PRINT's comma to a zone width the program gives: a VIC-20 home's 11, QuickBASIC's 14, the same on every machine; PRINT_COMMA is its 10), VAL_RULES (VAL by rules in bits: a space ends the number, no number is ILLEGAL_QUANTITY, the exponent ends after two digits), STR_SETRANGE (a string written into part of a fixed-capacity one) and NUM_STYLE (a number's canonical text restyled: no sign column, a 0 before a leading point, fixed up to 1E10, d.0 before an odd exponent). GET_COLUMN counts from where a line starts on every machine (the Atari's from its left margin, as its PLOT and comma already did). Reworded as L1's own rules, meaning unchanged: CLR_RESET, GFX_TEXTINFO (its rule for an unknown n, ILLEGAL_QUANTITY, stated), GFX_CHARAT, GFX_CHAREND, TRAP_SET (the book 7.3), PRINT_COMMA and VAL (spaces skipped wherever they are: the Atari's VAL now does so too). Deprecated, to be removed in 2.0: ATARI_VAL (VAL_RULES 7), ASTR_SET (STR_SETRANGE, the same code) and ATARI_NUMFIX (NUM_STYLE 15); they keep their meaning until then."
+    },
+    {
+     "version": "1.11",
+     "date": "2026-10-31",
+     "what": "The natives' audit, step 5 (the design record). Two native ordinals: PACE_PASS (a timing loop's pass lasting the microseconds the front end gives -- its home machine's pace -- by the machine's clock, so the loop lasts as long on every machine; it was the running machine's own BASIC's pace) and INPUT_TEXT_FIELD (a typed field by rules in bits: a comma ends it, a colon ends it, quotes, leading spaces skipped; none, the rest of the line, as Atari BASIC's string INPUT). Reworded as L1's own rules: RND_FLOAT (zero seeds afresh from the machine's clock, on the Atari too), FLOAT_POW (0 to a negative power is 0, as the Commodore ROMs give; the Atari had raised DIVISION_BY_ZERO), INPUT_FLOAT_FIELD (a number as VAL reads one, ending at a comma or the line's end, else a 0 cursor; the reference follows it now), COLOR_SET, FLOAT_TO_INT_SAFE, FLOAT_TO_STR, INT_TO_STR, STR_INSTR, STR_SUB, TI_STR_SET, USR, LOAD, SAVE, VERIFY, FLOAT_PRINT_STR, SND_SEQSPEED and PRINT_ZONE; no live native's rule names a dialect (a test). Deprecated, to be removed in 2.0: PACE_FOR and INPUT_STR_FIELD."
+    },
+    {
+     "version": "2.0",
+     "date": "2026-10-31",
+     "what": "Baseline 2 (spec/PROCESS.md, section 4: the baseline is the major version). The natives' audit, step 6 (the design record): the ten deprecated natives are retired, their ordinals kept and never reused, and a link refuses an object that calls one (recompile it from its listing): SND_RAW, SND_SWEEP7, SND_FILTER7, SND_TEMPO7 and GFX_COLOR7 (deprecated in 1.7), ATARI_VAL, ASTR_SET and ATARI_NUMFIX (1.10), PACE_FOR and INPUT_STR_FIELD (1.11). FLOAT_POW's errors lose DIVISION_BY_ZERO: 0 to a negative power is 0 (erratum L1-E8). The fixtures are conformance/baseline2/ (baseline 1's are in the repository's history, at cd71b9c). The container format is unchanged, 7."
+    },
+    {
+     "version": "2.1",
+     "date": "2026-11-22",
+     "what": "Chip libraries (the design record, part 0): a home's chips (the contract's CHIPS: the VIC-20's VIC and VIAs, the C64's VIC-II and SID) are emulated elsewhere by L1 code compiled into the program, never by an interpreter. Two value-mark kinds, CHIP_WRITE (4) and CHIP_READ (5), on a CALL into the program's own code with BPOKE's or BPEEK's stack effect, type family B (CHIP, the chip's index; type_spec.md); a link for the chip's home makes each the BPOKE or BPEEK it stands for, any other keeps it (the book 1.6; the object file 4.1; 10.7: L1-10.7-3 covers them). An object whose every machine address is such a chip is not machine-specific. Then part 2: the idiom tables, spec/idioms/ (one file per home, written from the contract's CHIPS and l1_chips.py by the toolchain): each chip register's class, mapped, shadowed, declared or unmapped; CIA 1 joins the C64's chips (index 5). Then a third kind, CHIP_LIBRARY (6), on the first instruction of the chips' libraries, the code's last, their variables the region's last: at the home a link deletes them, so a routed program is its raw build byte for byte (the object file 4.1). And D5, the held tone: SND_FREQ and SND_NOTE with 0 ms sound until SND_STOP, and a channel held, held again, changes its pitch alone, with no new attack. And a native, TI_WORD (ordinal 170): the jiffy clock as integers, its low 16 bits or the rest, for code with no floats (CIA 1's library: its time of day and timers). The container format is unchanged, 7."
+    },
+    {
+     "version": "2.2",
+     "date": "2026-11-27",
+     "what": "A cell's screen code (the design record): two value-mark kinds, SCREEN_VALUE (7) on a LIC, a constant screen code, and SCREEN_CALL (8) on a long CALL of one of two new marker natives, SCREEN_TO_NATIVE (ordinal 171, a computed code into a cell) and SCREEN_FROM_NATIVE (172, a cell's code back), each typed with its screen set (STRING $55-$57, LSR 2's screen sets; type_spec.md). A link maps the code by glyph identity to the machine's own set: the same set left alone (a Commodore listing on any Commodore), a constant rewritten, a marker deleted or made a 256-byte table lookup (the reverse table for SCREEN_FROM_NATIVE); a code with no equal takes a code of its own, reported, or refused with --strict (the object file 4.1; the book 8.7, a cell's code; 10.7: L1-10.7-3 covers them). The reference's cells are the Commodores' screen codes. Three natives use them: GFX_SETCELL (173) writes a screen cell's code, color and auxiliary value (the program's state, opaque, its source library's to mean), -1 keeping each half, and GFX_GETCELL (174) reads any back, never the cursor shown on the cell; GFX_EDITPOLICY (175) sets the screen editor's policies a source library brings (the clear value, the ink, the ink each color code sets, the rows of a logical line: one only so far). On every machine, the Atari keeping its cells' colors unseen (GR.0 shows one), the bench and C++ keeping cells of their own that console text never reaches (a half model); the reference's cells are a full model, printed text landing in them, its auxiliary values moving with the codes (the book 8.7). A program needing no auxiliary state builds without it. The container format is unchanged, 7."
+    },
+    {
+     "version": "2.3",
+     "date": "2026-11-28",
+     "what": "INPUT in an input field (the design record and step 2). The contract's HOMES name each home's editor (cbm40, cbm22, an input field), a program with no home an input field's. LINE_IN takes what a line needs: with less than 255 free after a collection the line is read into what fits, a longer one OUT_OF_MEMORY (typed into an input field, at the key past it). INPUT_STR in an input field reads up to 255 characters into a 256-byte buffer (a key past it dropped; QuickBASIC's own past 255 unverified). INPUT_TEXT_FIELD gains three rules, QuickBASIC 4.5's INPUT, measured: 16, an unquoted field's trailing spaces dropped; 32, text after a closing quote a 0 cursor; 64, a comma that ends a field left for the caller, the cursor on it; and dest may be at or before the cursor (the field written in place, its delimiter kept when dest is before it). A program that uses none of the three builds as before. Then a home's screen as cells (step 4, the route): the contract's CHIPS gain the VIC-20's screen ($1E00), color RAM ($9600), each 22 x 23 cells reached by a constant base plus an offset (`cells`), and its cursor color, 646 (indexes 6-8), their library `libraries/vicscreen.bas`; a value-mark kind, CHIP_START (9), on a call of a chip library's start at the program's first instruction (the home screen's editor policies), deleted at the chip's home with the libraries (the object file 4.1, the book 1.6, L1-10.7-3); GFX_GETCELL's what 3, the ink's auxiliary value (a read of the plane: it brings it). A machine without the core's editor engine refuses the cells until its plane follows every screen operation. The container format is unchanged, 7."
+    },
+    {
+     "version": "2.4",
+     "date": "2026-11-29",
+     "what": "A cell's glyph (the design record): three native ordinals, GFX_FONTSELECT (176: the font every cell shows, 0 or 1 the machine's own, 2 the program's), GFX_GLYPHROW (177: a row of font 2's glyph written, the glyph named by the code a cell holds) and GFX_GETGLYPHROW (178: a row of any font read; fonts 0 and 1 from the machine's own ROM, never a copy L1 carries). Font 2 starts as a copy of font 0; where it lives, and what a case switch does while it is shown, is each machine's own. The reference's fonts 0 and 1 are the book's synthetic font (8.7, L1-8.7-4). A program that uses none of them builds as before. The glyph route (step 5, part 4): the VIC-20's character RAM under base 15 ($1C00, `vicfont`) and character ROM ($8000, `vicchar`) are chips 9 and 10, memory regions whose every byte is alike, reached by a constant, a base plus an offset, or a FOR counter whose constant bounds keep the address inside; BASIC's pointers 52 and 56 (`vicmemtop`) are chip 11, which protects nothing off home (the font's memory is L1's), so its POKE 56 sets no memory top there. 36869's base 15 selects font 2 through a library option the compiler sets only for a program that needs it. The home window (step 6 item 2; the book 1.6, L1-1.6-1 to L1-1.6-3): a historical program keeps its home's logical screen geometry off home, the home's screen (HOMES 'screen': the VIC-20's 22 by 23) the target's text window from the start, at its top-left corner, never enlarged by a larger physical screen; an application may take its target's screen only by an explicit choice, whose means isn't specified yet. It's the link's decision, nothing in the object, so at home a program keeps its native screen; a machine that can't give the window refuses the program. Implemented on the C64 (its editor engine) and the Plus/4 (its KERNAL's window), and in the reference; refused on the Atari and the bench, and by the fixed image. Declared: the window starts cleared, its cursor at its corner, and its rows are lines of their own (a home's logical lines spanning rows are the reference's only). The container format is unchanged, 7."
+    },
+    {
+     "version": "2.5",
+     "date": "2026-12-04",
+     "what": "The keyboard queue (the design record): three native ordinals. KEYQ_GET (179) writes the keys waiting, as a string, to its destination slot (*dst, as STR_GET does: a native's string result goes through a destination slot; the plan's Part 1 wrote it as a result, an authorized deviation), leaving them waiting; KEYQ_SET (180) replaces them, as many as the queue holds, and gives how many it placed (\"\" empties it); KEYQ_TAKE (181) takes the oldest key and appends a refill of at most one byte in one step, interrupts masked and their previous state restored, so a key typed meanwhile never lands ahead of the refill (-1 with none waiting, the queue then left as it is, the refill not appended; a key 0 is 0, what it means to a language being its front end's; a longer refill ILLEGAL_QUANTITY, raised before anything is taken, so the queue is left as it was). GETIN, STR_GET and INPUT_STR take the queue's keys first, INPUT_STR up to a RETURN, echoed, the rest left waiting (the book 8.3). Each machine's queue is its own: the C64's and the Plus/4's KERNAL queues, ten keys at start-up (read from their ROMs); the reference, the bench and C++ ten ahead of their scripted keys and lines. A typed key joins the queue while it holds fewer than its capacity, else is dropped (the KERNALs' rule; the exact admission a source with a ten-key queue had is declared only for a destination whose queue holds ten). The interpreter sees whole queues: where a source machine kept its queue, and the bytes past its count, are a source library's storage. The Atari refuses them until its own part. A program that uses none of them builds as before. A chip library may have strings when its chip declares them (CHIPS strings; part 3, for the keyboard queue's library): its string slots last among the variables, its own texts and their literal slots one block just before the GC's root table, its slots' entry the table's last, and where only the libraries allocate, their heap set up by a start of their own (a CHIP_START call) and the whole table theirs; a link at their home deletes those too, so the program is still its raw build, byte for byte (the file spec 4.1). The VIC-20's keyboard queue joins the idiom tables (part 3): its count (198, chip 12) and storage (631-642, chip 13), their library publishing to the target's queue with KEYQ_SET and syncing with KEYQ_GET; the storage also takes a FOR counter whose start lands in it, past it ILLEGAL_QUANTITY when it runs, and WAIT is routed at a mapped register (spec/idioms). The screen editor's logical lines (the book 8.2, L1-8.2-1; the design record): a program off its home prints under its home's editor policy, fixed at the link from HOMES (lines): the most rows in a line, the scroll by logical line or physical row, the blank row after exactly the width, RETURN and the cursor keys by links or by row, each home's as measured; under a linking policy wrap, RETURN, scroll, clear, the cursor keys, DEL and INST across the links and the line a read takes follow them. Only the VIC-20's is built off its home; the bench and C++ link no lines, a declared limit, their logical-line fixtures outside their profile by name. SHIFT-RUN/STOP taken by a home's line input replaces the keys waiting with LOAD, RETURN, RUN, RETURN (8.3, L1-8.3-1). Where the program ends (part 4): a chip may name end SUBs (CHIPS end: one for END and running off the last line, one for NEW), each called before the halt through a value-mark kind, CHIP_END (10), deleted at the chip's home with the libraries, as CHIP_START is (the object file 4.1, the book 1.6, L1-10.7-3); STOP and an error don't call it. The keyboard queue's library names VKEND and VKNEW. The container format is unchanged, 7."
+    },
+    {
+     "version": "2.6",
+     "date": "2026-12-13",
+     "what": "A chained start (the design record, Keyboard Part 4 step 3; the book 1.6, L1-1.6-4): 2.4's declared start becomes a program's start when launched on its own; a program started by a chain (a program-mode LOAD, or the restricted prompt's RUN after its LOAD) starts with the screen the chain left, as the VIC-20's does (measured in xvic: neither LOAD nor RUN sets the screen or the editor): its window's characters and colours, the home's logical lines, the cursor, the editor's modes, the print colour, the case and the keys waiting. How a machine carries what its own memory doesn't keep across the LOAD is its link's (the C64 and the Plus/4: the home's line links in RAM their ROMs leave unused, with a hook on BASIC's error vector that invalidates them if the LOAD fails). Declared: a program's own font and the sound chip are set again at a chained start; a chain from a program whose error vector something other than the ROM had hooked, or into a program that isn't an L1 program with a home window, carries nothing. The restricted prompt prints the empty row the VIC-20's LOAD messages begin with, and a SHIFT-RUN/STOP the target's editor expands drops the keys waiting past the target's queue, as the VIC-20's does. No native, opcode or object change; the container format is unchanged, 7."
+    }
+   ],
+   "errata": [
+    {
+     "id": "L1-E1",
+     "date": "2026-10-21",
+     "what": "The object file's section 10 said the toolchain and the reference read versions 4 and 5; both read 4, 5 and 6 (format 6, plan B's value marks, October 16-17)."
+    },
+    {
+     "id": "L1-E2",
+     "date": "2026-10-21",
+     "what": "The object file's status called it a working serializer format; it is LSR 1's normative container, format 6."
+    },
+    {
+     "id": "L1-E3",
+     "date": "2026-10-21",
+     "what": "The book's Versions section now defers to spec/PROCESS.md for what a baseline, a container format and an LSR version each promise."
+    },
+    {
+     "id": "L1-E4",
+     "date": "2026-10-25",
+     "what": "The object file's text mark table stopped at kind 3; kind 4, TEXT_PRINTED (a string constant only ever printed, plan B 2c.2, October 16), has been written since. Found by l1check (the design record)."
+    },
+    {
+     "id": "L1-E5",
+     "date": "2026-10-26",
+     "what": "The book 9.8 (L1-9.8-3) said a program's values are the same on every machine up to the float package's digits; those digits travel into comparisons, a loop's passes, STR$'s length and OVERFLOW. Now: rules and forms are the dialect's, numeric results the machine's (5.2), and what follows from that. Whether numbers should be identical across machines (plan C's float kinds) is a later decision. Found in review."
+    },
+    {
+     "id": "L1-E6",
+     "date": "2026-10-27",
+     "what": "The book 9.8: number display now says which machines show their own BASIC's form (the C64, the Plus/4 and the Atari) and that a number in a file is a value; its known gap (the Atari's STR$(1E9)) is closed. The number renderer, the design record."
+    },
+    {
+     "id": "L1-E7",
+     "date": "2026-10-28",
+     "what": "FLOAT_TO_INT said that past -32768..32767 the machine's BASIC decides (the C64 stops, the Plus/4 wraps), contradicting the book 9.8 (a program's values are its dialect's on every machine). It is BASIC V2's rule on every machine, ILLEGAL QUANTITY; BASIC 3.5's is FLOAT_TO_INT35. The Plus/4's interpreter and the Atari's (which let 32768-65535 through) are fixed; the fixtures to_int_range and to_int_wraps are claimed on every machine. Found writing LSR 4 (the design record)."
+    },
+    {
+     "id": "L1-E8",
+     "date": "2026-10-31",
+     "what": "1.11 listed FLOAT_POW's change as a rewording; it took DIVISION_BY_ZERO out of its errors (0 to a negative power is 0, as the C64, Plus/4 and C128 ROMs give), which spec/PROCESS.md section 4 makes a change of baseline. 2.0 carries it."
+    },
+    {
+     "id": "L1-E9",
+     "date": "2026-12-15",
+     "what": "The object file's section 3 said the writer emits version 05 or 06 and a reader accepts 04 to 06, and section 1 that the reference interpreter reads 4, 5 and 6; its header, its section 10 and the book's 10.2 (L1-10.2-1) say formats 4 to 7, version 7 for an object with a home. Both now say so. Found while writing the public repository's example producer from the published documents alone (the design record)."
+    }
+   ]
+  },
+  {
+   "lsr": 2,
+   "title": "The L1 text code and encoding tables",
+   "id": "TXT",
+   "status": "Public Review",
+   "version": "1.0",
+   "versions": {},
+   "about": "The neutral text format, and the encoding registry: every character of every registered encoding tied to one Unicode identity (L1's private ones from U+F0000), and each machine's target policy (registry only: an object names a registered encoding and carries no table).",
+   "documents": [
+    {
+     "path": "docs/technical_specs/text_code.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/technical_specs/glyph_spec.md",
+     "role": "informative"
+    },
+    {
+     "path": "spec/encodings/README.md",
+     "role": "informative"
+    }
+   ],
+   "ri": [
+    "spec/encodings/ (the registry's data, from the toolchain)"
+   ],
+   "tck": [
+    "conformance/encodings/check_table.py (the registry)",
+    "conformance/producer/l1check.py (an object's text: section 6)"
+   ],
+   "changes": [
+    {
+     "version": "1.0",
+     "date": "2026-10-21",
+     "what": "Opened for public review as LSR 2 (it was \"L1 baseline 2 draft\", plan B 4.1 and 2c, October 10-15)."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-25",
+     "what": "The registry (section 4): every character of the C64's, the Plus/4's and the Atari's character sets, ASCII, cp437, cp850, cp932 and the L1 text code tied to one Unicode identity; L1's private identities; each machine's target policy; the identity conversion and byte preservation; the registry's checks and l1check's text check (section 6). Still Public Review (the design record)."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-11-26",
+     "what": "The screen codes: the Commodores', cbm-screen (0x55) and cbm-screen-lower (0x56), the VIC-20's, the C64's and the Plus/4's alike (measured on their ROMs), and the Atari's internal codes, atari-internal (0x57, measured on its OS): what screen memory holds, 128-255 reversed. A reversed glyph with a character of its own (ATASCII's declared inverses: the space's is the full block) is that character on both families; the others are private INVERSE identities, added. For cells (the design record). Still Public Review."
+    }
+   ],
+   "errata": []
+  },
+  {
+   "lsr": 3,
+   "title": "Commodore BASIC V2 to L1",
+   "id": "BV2",
+   "status": "Public Review",
+   "version": "1.2",
+   "versions": {},
+   "about": "What a Commodore BASIC V2 listing means in L1: the listing, the program model, each statement and function, numbers, text, errors, the machine-specific forms, what isn't supported; the C64 decides.",
+   "documents": [
+    {
+     "path": "spec/dialects/basic-v2.md",
+     "role": "normative"
+    }
+   ],
+   "ri": [],
+   "tck": [],
+   "changes": [
+    {
+     "version": "0.1",
+     "date": "2026-10-21",
+     "what": "Registered; its document comes with step 4."
+    },
+    {
+     "version": "0.2",
+     "date": "2026-10-26",
+     "what": "The specification (spec/dialects/basic-v2.md) and its dialect suite: the C64 as the oracle, each program's rules, the claim's runner; the front-end differences the C64 found, fixed or recorded (the design record)."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-26",
+     "what": "Opened for public review: all 52 rules checked by the dialect suite or its tests; the reference front end conforms but for 8 known failures (section 12)."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-27",
+     "what": "The reference front end: DEF FN with a space, FOR with an integer variable, a DIM run twice, and an FN called before its DEF has run, fixed; section 12 updated (the design record). Still Public Review."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-27",
+     "what": "The reference front end: a program that LOADs itself again keeps its variables, as BV2-8-3 says (the design record). Section 12's rows are the declared differences, until each gets its plan. Still Public Review."
+    },
+    {
+     "version": "1.1",
+     "date": "2026-10-30",
+     "what": "Homes (the design record): BV2-8-1's addresses are the listing's home's -- the C64, or the VIC-20 unexpanded or with 8K added -- and a link elsewhere refuses a machine-specific object; BV2-8-4, a VIC-20 home: its comma zones every 11 columns (the program's on every machine) and its two-line error report (the machine's display), its expected texts from the VIC-20's ROMs."
+    },
+    {
+     "version": "1.2",
+     "date": "2026-12-05",
+     "what": "A program prints and reads its INPUT lines under its home's screen editor (BV2-6-7; LSR 1, the book 8.2): a VIC-20 home's four rows of 22 on every machine that builds it; declared, a C64 program on the Plus/4 has the Plus/4's editor (no blank row after exactly 40, a scroll by physical row), and the bench and C++ link no lines. BV2-8-1: the VIC-20's keyboard queue (198, 631-642) is on the chip route, and WAIT reads through a chip's library at a mapped register (the design record). BV2-9-1: NEW in a program ends it, as END does (it was SYNTAX ERROR); declared: the executable isn't erased, so a RUN typed afterwards at the machine's own BASIC runs it again (the design record). BASIC 3.5's B35-9-1 the same. BV2-9-1: the VIC-20's keyboard queue off its home has a restricted prompt, LOAD\"name\",8 and RUN only; declared: its LOAD reads the file at the RUN that follows (a missing file is reported there, not at the LOAD line), anything else is UNIMPLEMENTED COMMAND (part 4). Still Public Review."
+    }
+   ],
+   "errata": []
+  },
+  {
+   "lsr": 4,
+   "title": "Commodore BASIC 3.5 to L1",
+   "id": "B35",
+   "status": "Public Review",
+   "version": "1.0",
+   "versions": {},
+   "about": "What a Commodore BASIC 3.5 listing means in L1: V2's meaning (LSR 3) and 3.5's own keywords, statements, functions, integer rule and errors; the Plus/4 decides.",
+   "documents": [
+    {
+     "path": "spec/dialects/basic-35.md",
+     "role": "normative"
+    },
+    {
+     "path": "docs/BASIC_35_70_Inventory.md",
+     "role": "informative"
+    }
+   ],
+   "ri": [],
+   "tck": [],
+   "changes": [
+    {
+     "version": "0.1",
+     "date": "2026-10-21",
+     "what": "Registered as Commodore BASIC 7.0 to L1 (ID prefix B70); its document comes with step 4."
+    },
+    {
+     "version": "0.2",
+     "date": "2026-10-28",
+     "what": "Rescoped to BASIC 3.5 (ID prefix B35), the Plus/4 as its oracle: the specification (spec/dialects/basic-35.md), the 3.5 dialect, its dialect suite and claim; the front-end differences the Plus/4 found, fixed or recorded (the design record)."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-28",
+     "what": "Opened for public review: all 32 rules checked by the dialect suite or its tests; the reference front end conforms but for 2 known failures (section 13)."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-28",
+     "what": "TRON and TROFF (B35-3-15), PRINT USING (B35-3-16) and PUDEF (B35-3-17) leave section 10: compiled, each checked against the Plus/4 (the design record). Still Public Review."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-28",
+     "what": "B35-3-16 and B35-3-17 hold BASIC 3.5's format language in full (its fields, going round, strings, PUDEF), moved from LSR 1: the front end takes a literal format apart when compiling and puts a routine into a program with a computed one, printing numbers through LSR 1's NUM_PICTURE (the design record). Still Public Review."
+    },
+    {
+     "version": "1.0",
+     "date": "2026-10-29",
+     "what": "SOUND, COLOR, RCLR and RLUM compile to the TED's own terms (SND_TED, GFX_COLOR_TED, GFX_RCOLOR_TED), the link playing them as written on the Plus/4 and as near as it can elsewhere; a SOUND's duration counted as on an NTSC Plus/4 (a known difference on a PAL one); RCLR and RLUM no longer machine-specific; the integer rule's -32768 check in the front end, around FLOAT_TO_INT_WRAP (the design record). Still Public Review."
+    }
+   ],
+   "errata": []
+  }
+ ]
+}

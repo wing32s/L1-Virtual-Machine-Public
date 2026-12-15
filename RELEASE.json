@@ -1,0 +1,52 @@
+{
+ "source commit": "faba7f1ecf9df42a34608bcef5a5ea19bb28a648",
+ "errata applied": [
+  "0261dfc480b0d370dcd8402d545909da16bd6838"
+ ],
+ "specifications": {
+  "L1": {
+   "lsr": 1,
+   "title": "L1 bytecode",
+   "version": "2.6",
+   "status": "Maintenance Release",
+   "errata": [
+    "L1-E1",
+    "L1-E2",
+    "L1-E3",
+    "L1-E4",
+    "L1-E5",
+    "L1-E6",
+    "L1-E7",
+    "L1-E8",
+    "L1-E9"
+   ]
+  },
+  "TXT": {
+   "lsr": 2,
+   "title": "The L1 text code and encoding tables",
+   "version": "1.0",
+   "status": "Public Review",
+   "errata": []
+  },
+  "BV2": {
+   "lsr": 3,
+   "title": "Commodore BASIC V2 to L1",
+   "version": "1.2",
+   "status": "Public Review",
+   "errata": []
+  },
+  "B35": {
+   "lsr": 4,
+   "title": "Commodore BASIC 3.5 to L1",
+   "version": "1.0",
+   "status": "Public Review",
+   "errata": []
+  }
+ },
+ "conformance suite": {
+  "name": "baseline2",
+  "fixtures sha256": "c03e1d57351b94fb2a7ce0f778ea72f6718eac5f470c422ba91ce40f99906a3d"
+ },
+ "exporter commit": "f146092dc73ac369309d72a9f492f6c38a7e28b6",
+ "normative data": "docs/technical_specs/*.py are authoritative; spec/data/contract.json is generated from them and checked equal at export"
+}

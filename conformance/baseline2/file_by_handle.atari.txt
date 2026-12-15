@@ -1,0 +1,2 @@
+ 1 / 1 / 0 /HELLO/ 0 /WORLD/ 0 /AGAIN/-1 / 1 / 1 / 0 /NEW/-1 / 1 /
+ERROR-   170 AT LINE 20

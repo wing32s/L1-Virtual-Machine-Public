@@ -1,0 +1,99 @@
+{
+ "home": "vic20",
+ "about": "the VIC-20, unexpanded (5K: BASIC at $1001, the screen at $1E00)",
+ "chips": [
+  {"name": "vicmemtop", "index": 11, "base": 52, "size": 5, "about": "the VIC-20's BASIC pointers 52-56: the bottom of strings (52) and the top of memory (56), high bytes", "library": "libraries/vicmem.bas", "registers": [
+   {"address": 52, "offset": 0, "name": "FRETOP+1", "class": "declared", "about": "52, the bottom of strings, high byte: written, nothing off home (L1 places and protects the program's font itself, so lowering it protects nothing there; not a rule for memory-top changes generally); read, what was written, else 30 as an unexpanded VIC-20 has it"},
+   {"address": 53, "offset": 1, "name": "FRESPC", "class": "unmapped", "about": "53, the string pointer, low byte"},
+   {"address": 54, "offset": 2, "name": "FRESPC+1", "class": "unmapped", "about": "54, the string pointer, high byte"},
+   {"address": 55, "offset": 3, "name": "MEMSIZ", "class": "unmapped", "about": "55, the top of memory, low byte"},
+   {"address": 56, "offset": 4, "name": "MEMSIZ+1", "class": "declared", "about": "56, the top of memory, high byte: written, nothing off home, as 52; read, what was written, else 30 as an unexpanded VIC-20 has it"}
+  ]},
+  {"name": "vickeyn", "index": 12, "base": 198, "size": 1, "about": "the VIC-20's keyboard queue's count (198, NDX): the keys waiting", "library": "libraries/vickeys.bas", "registers": [
+   {"address": 198, "offset": 0, "name": "NDX", "class": "mapped", "about": "198, the keys waiting: read, their count (the target's queue, and an overflowed queue's 11th and 12th); written, the keys waiting become the storage's first n (KEYQ_SET), n 0-12, a count over 12 ILLEGAL QUANTITY when it runs (the VIC-20 would read its memory pointers)"}
+  ]},
+  {"name": "vickeys", "index": 13, "base": 631, "size": 12, "about": "the VIC-20's keyboard queue's storage (631-640, KEYD), and 641-642 as an overflowed queue's 11th and 12th keys", "library": "libraries/vickeys.bas", "registers": [
+   {"address": 631, "offset": 0, "name": "KEYD+0", "class": "mapped", "about": "631, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 632, "offset": 1, "name": "KEYD+1", "class": "mapped", "about": "632, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 633, "offset": 2, "name": "KEYD+2", "class": "mapped", "about": "633, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 634, "offset": 3, "name": "KEYD+3", "class": "mapped", "about": "634, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 635, "offset": 4, "name": "KEYD+4", "class": "mapped", "about": "635, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 636, "offset": 5, "name": "KEYD+5", "class": "mapped", "about": "636, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 637, "offset": 6, "name": "KEYD+6", "class": "mapped", "about": "637, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 638, "offset": 7, "name": "KEYD+7", "class": "mapped", "about": "638, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 639, "offset": 8, "name": "KEYD+8", "class": "mapped", "about": "639, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 640, "offset": 9, "name": "KEYD+9", "class": "mapped", "about": "640, a key waiting: within the count the target's queue's key; beyond it what the VIC-20 leaves there, one shift down per key taken (the bytes beyond the count not kept when keys are both typed and taken between two accesses: declared)"},
+   {"address": 641, "offset": 10, "name": "MEMSTR", "class": "declared", "about": "641, the start of memory's low byte on the VIC-20, here an overflowed queue's 11th key only: it starts as an unexpanded VIC-20's (0) and takes the queue's shifts, the VIC-20's memory pointer not changed; GET and INPUT don't see the key (declared)"},
+   {"address": 642, "offset": 11, "name": "MEMSTR+1", "class": "declared", "about": "642, the start of memory's high byte on the VIC-20, here an overflowed queue's 12th key only: it starts as an unexpanded VIC-20's (16) and takes the queue's shifts, the VIC-20's memory pointer not changed; GET and INPUT don't see the key (declared)"}
+  ]},
+  {"name": "vicink", "index": 8, "base": 646, "size": 1, "about": "the VIC-20's cursor color (646, a KERNAL variable): the ink a printed character takes", "library": "libraries/vicscreen.bas", "registers": [
+   {"address": 646, "offset": 0, "name": "COLOR", "class": "mapped", "about": "the cursor color, 646: written, the target's text color (its nearest) and the ink's auxiliary value, the whole byte; read, the ink, GFX_GETCELL's what 3 (a color code printed since is seen)"}
+  ]},
+  {"name": "vicfont", "index": 9, "base": 7168, "size": 512, "about": "the VIC-20's character RAM under base 15 ($1C00-$1DFF): codes 0-63 of the program's font, 8 rows each", "library": "libraries/vicfont.bas", "registers": [
+   {"address": 7168, "offset": 0, "name": "ROW", "class": "mapped", "bytes": {"last": 7679}, "about": "a glyph's row in the program's font (font 2): the byte's code its offset / 8 through SCREEN_TO_NATIVE, its row the offset's low three bits; written, GFX_GLYPHROW; read, GFX_GETGLYPHROW of font 2"}
+  ]},
+  {"name": "vicscreen", "index": 6, "base": 7680, "size": 506, "about": "the VIC-20's screen ($1E00): 22 x 23 cells, each a screen code", "library": "libraries/vicscreen.bas", "registers": [
+   {"address": 7680, "offset": 0, "name": "CELL", "class": "mapped", "cells": {"columns": 22, "rows": 23, "last": 8185}, "about": "a screen code: GFX_SETCELL and GFX_GETCELL through SCREEN_TO_NATIVE and SCREEN_FROM_NATIVE (the home's screen set, the object's case); the cell's color and auxiliary value kept; past the screen, dropped and read as a space"}
+  ]},
+  {"name": "vicchar", "index": 10, "base": 32768, "size": 4096, "about": "the VIC-20's character ROM ($8000-$8FFF): upper case and graphics, then lower and upper case, 256 glyphs of 8 rows each", "library": "libraries/vicfont.bas", "registers": [
+   {"address": 32768, "offset": 0, "name": "ROW", "class": "mapped", "bytes": {"last": 36863}, "about": "a glyph's row in the machine's own font: font 0 below $8800, font 1 above, the code (offset mod 2048) / 8 through SCREEN_TO_NATIVE; read, GFX_GETGLYPHROW, the target's own glyph for the same character (decision A); written, nothing, as for ROM"}
+  ]},
+  {"name": "vic", "index": 0, "base": 36864, "size": 16, "about": "the VIC-20's VIC (6560/6561): video, sound, light pen and paddles", "library": "libraries/vic.bas", "registers": [
+   {"address": 36864, "offset": 0, "name": "HORIZONTAL", "class": "declared", "about": "interlace and the screen's horizontal origin: the home's screen only"},
+   {"address": 36865, "offset": 1, "name": "VERTICAL", "class": "declared", "about": "the screen's vertical origin: the home's screen only"},
+   {"address": 36866, "offset": 2, "name": "COLUMNS", "class": "declared", "about": "the columns, and bit 7 the screen's address bit 9: the home's screen only", "fixed": {"mask": 128, "value": 128}},
+   {"address": 36867, "offset": 3, "name": "ROWS", "class": "declared", "about": "the rows and 8x16 characters; bit 7 the raster's bit 0, from its counter"},
+   {"address": 36868, "offset": 4, "name": "RASTER", "class": "declared", "about": "the raster line's bits 8-1: a counter each read steps (0-260, NTSC's 261 lines), so a loop waiting for a line ends"},
+   {"address": 36869, "offset": 5, "name": "MEMORY", "class": "declared", "about": "the screen and character memory: the character base 0 (upper case) and 2 (lower case) are the text case; any other goes to the glyph shadow (decision 1)", "fixed": {"mask": 240, "value": 240}},
+   {"address": 36870, "offset": 6, "name": "PEN-X", "class": "shadowed", "about": "the light pen's horizontal position"},
+   {"address": 36871, "offset": 7, "name": "PEN-Y", "class": "shadowed", "about": "the light pen's vertical position"},
+   {"address": 36872, "offset": 8, "name": "POT-X", "class": "mapped", "about": "paddle X: CP_GETPOT"},
+   {"address": 36873, "offset": 9, "name": "POT-Y", "class": "mapped", "about": "paddle Y: CP_GETPOT"},
+   {"address": 36874, "offset": 10, "name": "BASS", "class": "mapped", "about": "voice 1, the bass: bit 7 on, bits 0-6 its pitch (a held tone)"},
+   {"address": 36875, "offset": 11, "name": "ALTO", "class": "mapped", "about": "voice 2, the alto: bit 7 on, bits 0-6 its pitch (a held tone)"},
+   {"address": 36876, "offset": 12, "name": "SOPRANO", "class": "mapped", "about": "voice 3, the soprano: bit 7 on, bits 0-6 its pitch (a held tone)"},
+   {"address": 36877, "offset": 13, "name": "NOISE", "class": "mapped", "about": "the noise voice: bit 7 on, bits 0-6 its pitch"},
+   {"address": 36878, "offset": 14, "name": "VOLUME", "class": "mapped", "about": "bits 0-3 the volume; bits 4-7 the auxiliary color, shadowed (a multicolor character mode)"},
+   {"address": 36879, "offset": 15, "name": "COLORS", "class": "mapped", "about": "bits 4-7 the background, bits 0-2 the border: colors through the vic palette; bit 3 (reverse mode) shadowed"}
+  ]},
+  {"name": "via1", "index": 1, "base": 37136, "size": 16, "about": "the VIC-20's VIA 1 (6522 at $9110): the joystick's up, down, left and fire, the serial bus, the NMI", "library": "libraries/via.bas", "registers": [
+   {"address": 37136, "offset": 0, "name": "ORB", "class": "shadowed", "about": "port B: the user port"},
+   {"address": 37137, "offset": 1, "name": "ORA", "class": "mapped", "about": "port A: bits 2-5 the joystick's up, down, left and fire (CP_GETLINES); the serial bus and cassette bits shadowed"},
+   {"address": 37138, "offset": 2, "name": "DDRB", "class": "shadowed", "about": "port B data direction"},
+   {"address": 37139, "offset": 3, "name": "DDRA", "class": "shadowed", "about": "port A data direction"},
+   {"address": 37140, "offset": 4, "name": "T1C-L", "class": "declared", "about": "timer 1 counter, low: reads count down from the clock"},
+   {"address": 37141, "offset": 5, "name": "T1C-H", "class": "declared", "about": "timer 1 counter, high: reads count down from the clock"},
+   {"address": 37142, "offset": 6, "name": "T1L-L", "class": "shadowed", "about": "timer 1 latch, low (RS-232's)"},
+   {"address": 37143, "offset": 7, "name": "T1L-H", "class": "shadowed", "about": "timer 1 latch, high (RS-232's)"},
+   {"address": 37144, "offset": 8, "name": "T2C-L", "class": "declared", "about": "timer 2 counter, low: reads count down from the clock"},
+   {"address": 37145, "offset": 9, "name": "T2C-H", "class": "declared", "about": "timer 2 counter, high: reads count down from the clock"},
+   {"address": 37146, "offset": 10, "name": "SR", "class": "shadowed", "about": "shift register"},
+   {"address": 37147, "offset": 11, "name": "ACR", "class": "shadowed", "about": "auxiliary control: the timers' modes"},
+   {"address": 37148, "offset": 12, "name": "PCR", "class": "shadowed", "about": "peripheral control: CA2 and CB2"},
+   {"address": 37149, "offset": 13, "name": "IFR", "class": "shadowed", "about": "interrupt flags"},
+   {"address": 37150, "offset": 14, "name": "IER", "class": "shadowed", "about": "interrupt enable"},
+   {"address": 37151, "offset": 15, "name": "ORA*", "class": "mapped", "about": "port A: bits 2-5 the joystick's up, down, left and fire (CP_GETLINES); the serial bus and cassette bits shadowed (without the handshake)"}
+  ]},
+  {"name": "via2", "index": 2, "base": 37152, "size": 16, "about": "the VIC-20's VIA 2 (6522 at $9120): the keyboard matrix, the joystick's right, the IRQ timer", "library": "libraries/via.bas", "registers": [
+   {"address": 37152, "offset": 0, "name": "ORB", "class": "mapped", "about": "port B: bit 7 the joystick's right while its direction is input (CP_GETLINES); the keyboard's columns shadowed"},
+   {"address": 37153, "offset": 1, "name": "ORA", "class": "unmapped", "about": "port A: the keyboard matrix's rows (a program scanning the keys)"},
+   {"address": 37154, "offset": 2, "name": "DDRB", "class": "shadowed", "about": "port B data direction"},
+   {"address": 37155, "offset": 3, "name": "DDRA", "class": "shadowed", "about": "port A data direction"},
+   {"address": 37156, "offset": 4, "name": "T1C-L", "class": "declared", "about": "timer 1 counter, low: reads count down from the clock"},
+   {"address": 37157, "offset": 5, "name": "T1C-H", "class": "declared", "about": "timer 1 counter, high: reads count down from the clock"},
+   {"address": 37158, "offset": 6, "name": "T1L-L", "class": "declared", "about": "timer 1 latch, low: the 60 Hz interrupt's rate, which the clock keeps"},
+   {"address": 37159, "offset": 7, "name": "T1L-H", "class": "declared", "about": "timer 1 latch, high: the 60 Hz interrupt's rate, which the clock keeps"},
+   {"address": 37160, "offset": 8, "name": "T2C-L", "class": "declared", "about": "timer 2 counter, low: reads count down from the clock"},
+   {"address": 37161, "offset": 9, "name": "T2C-H", "class": "declared", "about": "timer 2 counter, high: reads count down from the clock"},
+   {"address": 37162, "offset": 10, "name": "SR", "class": "shadowed", "about": "shift register"},
+   {"address": 37163, "offset": 11, "name": "ACR", "class": "shadowed", "about": "auxiliary control: the timers' modes"},
+   {"address": 37164, "offset": 12, "name": "PCR", "class": "shadowed", "about": "peripheral control: CA2 and CB2"},
+   {"address": 37165, "offset": 13, "name": "IFR", "class": "shadowed", "about": "interrupt flags"},
+   {"address": 37166, "offset": 14, "name": "IER", "class": "shadowed", "about": "interrupt enable"},
+   {"address": 37167, "offset": 15, "name": "ORA*", "class": "unmapped", "about": "port A: the keyboard matrix's rows (a program scanning the keys) (without the handshake)"}
+  ]},
+  {"name": "viccolor", "index": 7, "base": 38400, "size": 506, "about": "the VIC-20's color RAM ($9600): 22 x 23 cells, each a color's nibble (bits 0-2 the color, bit 3 multicolor)", "library": "libraries/vicscreen.bas", "registers": [
+   {"address": 38400, "offset": 0, "name": "CELL", "class": "mapped", "cells": {"columns": 22, "rows": 23, "last": 38905}, "about": "a color nibble: the shown color its low three bits' nearest, the auxiliary value the whole nibble (bit 3, multicolor, kept as state; its rendering deferred); read, the nibble, its upper four bits 1s as the runners' VIC-20 reads them (a real VIC-20's float: declared); past the screen, dropped and read as 240 (0, its upper bits 1s)"}
+  ]}
+ ]
+}
